@@ -12,9 +12,13 @@ interface Props {
   url?: string;
   type?: 'website' | 'article';
   date?: Date;
+  /** Author-set date the facts last changed. Never a build or commit time. */
+  updated?: Date;
+  /** Path of the raw Markdown variant of this page, when one exists. */
+  markdown?: string;
 }
 
-const { title = "Product Designer, CDO at buzzvil", description = "Product designer and design leader. 15 years across product, system, and brand, designing in code and building agent-consumable design systems.", featured_image, url, type = 'website', date } = Astro.props;
+const { title = "Product Designer, CDO at buzzvil", description = "Product designer and design leader. 15 years across product, system, and brand, designing in code and building agent-consumable design systems.", featured_image, url, type = 'website', date, updated, markdown } = Astro.props;
 const siteTitle = "Product Designer, CDO at buzzvil";
 const author = "Maxence Mauduit";
 const siteUrl = "https://mmaxence.me";
@@ -26,9 +30,14 @@ const ogImageAlt = featured_image ? title : 'Maxence Mauduit: Product Designer';
 const ogIsCard = !featured_image; // branded fallback card, known dimensions (2100x1193)
 
 // JSON-LD structured data
+// One @id each for the person and the site, so an article's author, the site's author
+// and the Person node on every page read as the same entity.
+const personId = `${siteUrl}/#person`;
+const websiteId = `${siteUrl}/#website`;
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   "name": "Maxence Mauduit",
   "alternateName": "mmaxence",
   "url": siteUrl,
@@ -63,10 +72,12 @@ const personSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": websiteId,
   "name": "Maxence Mauduit",
   "url": siteUrl,
   "description": "Maxence Mauduit is a product designer and design leader (CDO at Buzzvil). He designs in code, builds agent-consumable design systems, and works at the intersection of AI-native design, interaction systems, and execution.",
-  "author": { "@type": "Person", "name": "Maxence Mauduit" }
+  "inLanguage": "en",
+  "author": { "@id": personId }
 };
 
 const articleSchema = type === 'article' ? {
@@ -75,10 +86,14 @@ const articleSchema = type === 'article' ? {
   "headline": title,
   "description": description,
   "url": currentUrl,
-  "author": { "@type": "Person", "name": "Maxence Mauduit" },
+  "mainEntityOfPage": currentUrl,
+  "inLanguage": "en",
+  "isPartOf": { "@id": websiteId },
+  "author": { "@type": "Person", "@id": personId, "name": author, "url": siteUrl },
   ...(ogImage && { "image": ogImage }),
   ...(date && { "datePublished": date.toISOString() }),
-  "publisher": { "@type": "Person", "name": "Maxence Mauduit" }
+  ...(updated && { "dateModified": updated.toISOString() }),
+  "publisher": { "@id": personId }
 } : null;
 
 const jsonLdSchemas = [personSchema, websiteSchema, ...(articleSchema ? [articleSchema] : [])];
@@ -98,7 +113,9 @@ const jsonLdSchemas = [personSchema, websiteSchema, ...(articleSchema ? [article
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content={author} />
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href={currentUrl} />
+    {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, siteUrl).href} />}
     <link rel="alternate" type="application/rss+xml" title="Maxence Mauduit: Blog" href={new URL('/rss.xml', siteUrl).href} />
     <title>{title === siteTitle ? title : `${title} | ${siteTitle}`}</title>
 
@@ -122,6 +139,9 @@ const jsonLdSchemas = [personSchema, websiteSchema, ...(articleSchema ? [article
       return <meta property="og:image:type" content={imageType} />;
     })()}
     <meta property="og:site_name" content={siteTitle} />
+    {type === 'article' && date && <meta property="article:published_time" content={date.toISOString()} />}
+    {type === 'article' && updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    {type === 'article' && <meta property="article:author" content={siteUrl} />}
     
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />

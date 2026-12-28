@@ -5,10 +5,21 @@ import WorkStoryTransition from '../components/work/WorkStoryTransition.astro';
 import WorkStoryImageViewer from '../components/work/WorkStoryImageViewer.astro';
 import WorkReadingProgress from '../components/work/WorkReadingProgress.astro';
 import type { WorkEntry } from '../data/work';
+import JsonLd from '../components/ui/JsonLd.astro';
 interface Props { work: WorkEntry; next?: WorkEntry }
 const { work, next } = Astro.props;
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mmaxence.me/' },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://mmaxence.me/work/' },
+    { '@type': 'ListItem', position: 3, name: work.title, item: `https://mmaxence.me/work/${work.slug}/` },
+  ],
+};
 ---
-<BaseLayout title={work.title} description={work.kicker}>
+<BaseLayout title={work.title} description={work.kicker} type="article" date={new Date(work.published)}>
+  <JsonLd data={breadcrumbSchema} />
   <div class="work-story" data-work-story={work.slug}>
     <div class="story-controls" role="group" aria-label="Story controls">
     <WorkReadingProgress slug={work.slug} />

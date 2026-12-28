@@ -5,7 +5,7 @@ User-agent: *
 Allow: /
 
 # Keep the agent-facing raw-markdown variants out of the general index to avoid
-# duplicate-canonical noise. Pages expose an X-Robots-Tag: noindex header too.
+# duplicate-canonical noise. Each one names its canonical page in its frontmatter.
 Disallow: /blog/*.md$
 Disallow: /deepdives/*.md$
 

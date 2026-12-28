@@ -60,6 +60,8 @@ const breadcrumbSchema = {
   url={new URL(`/blog/${post.slug}/`, Astro.site).href}
   type="article"
   date={post.data.date}
+  updated={post.data.updated}
+  markdown={`/blog/${post.slug}.md`}
 >
   <JsonLd data={breadcrumbSchema} />
   <Header />

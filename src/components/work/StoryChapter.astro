@@ -5,7 +5,7 @@ const { id, title, intro, scope, class: className } = Astro.props;
 <section id={id} class:list={['story-chapter', className]} aria-labelledby={`${id}-title`}>
   <header class="story-chapter-heading">
     {scope && <span class="chapter-scope">{scope}</span>}
-    <h2 id={`${id}-title`}>{title.split('\n').map(line => <span>{line}</span>)}</h2>
+    <h2 id={`${id}-title`}>{title.split('\n').map(line => <span>{line} </span>)}</h2>
     {intro && <p>{intro}</p>}
     <slot name="after-heading" />
   </header>

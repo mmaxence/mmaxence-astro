@@ -40,7 +40,7 @@ const concepts = [
             <header class="brand-header"><strong>{concept.name}</strong><span>{concept.line}</span></header>
             <div class="campaign-image">
               <img src={concept.image} srcset={`${concept.image.replace('.webp', '-768.webp')} 768w, ${concept.image} 1536w`} sizes="(max-width: 400px) 85vw, 340px" alt={concept.alt} width="1536" height="1024" decoding="async" />
-              <div class="campaign-copy"><h3>{concept.headline.map(line => <span>{line}</span>)}</h3></div>
+              <div class="campaign-copy"><h3>{concept.headline.map(line => <span>{line} </span>)}</h3></div>
               <div class="campaign-detail"><span data-photo-caption>{concept.edition}</span></div>
             </div>
             <div class="concept-interaction">

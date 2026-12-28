@@ -50,6 +50,8 @@ export interface WorkEntry {
   title: string;
   kicker: string; // the angle, one line under the title
   years: string;
+  /** The day the case study went live (YYYY-MM-DD), set by hand. Never a build or commit time. */
+  published: string;
   context: string;
   group: 'independent' | 'company';
   imageCaption?: string;
@@ -73,6 +75,7 @@ export const workEntries: WorkEntry[] = [
     "title": "The Buzzvil mediums",
     "kicker": "A consistent brand for Buzzvil’s IPO preparations, maintained through agents.",
     "years": "2026",
+    "published": "2026-10-21",
     "group": "company",
     "context": "Buzzvil · Brand systems & agent-driven publishing",
     "call": "As Buzzvil prepared for an IPO, its online presence needed to feel like one company. I brought its key web surfaces onto a shared brand foundation and built a repository workflow where agents prepare updates and people review what ships.",
@@ -481,6 +484,7 @@ export const workEntries: WorkEntry[] = [
     "title": "Game UA, multi-mission",
     "kicker": "Proving a rewarded game experience, then handing it over to grow.",
     "years": "2023 – 2026",
+    "published": "2026-10-21",
     "group": "company",
     "context": "Buzzvil · Early product design IC, then design leadership",
     "call": "My role as an individual contributor was to help prove the Game UA model: shape an experience that could bring people into a game, make progress understandable, and give them a reason to return.",
@@ -841,6 +845,7 @@ export const workEntries: WorkEntry[] = [
     "title": "The interaction composer",
     "kicker": "Testing personalized experiences beyond views and clicks.",
     "years": "2025 – 2026",
+    "published": "2026-10-21",
     "group": "company",
     "context": "Buzzvil · Composer proposal, design research & prototyping",
     "call": "Since 2025, Buzzvil has been focusing on the experience after an impression. Strong targeting and retargeting already supported reach; the next goal was to use audience data to tailor experiences around advertisers’ actual KPIs, beyond views and clicks. Within the Mission team’s research, I proposed the Composer and UI Cooker to test one way of making those experiences.",
@@ -1058,6 +1063,7 @@ export const workEntries: WorkEntry[] = [
     "title": "Hanji",
     "kicker": "Designing the tools I needed to read, direct and judge agent work.",
     "years": "Ongoing",
+    "published": "2026-10-21",
     "group": "independent",
     "context": "Independent lab · Product, interaction design & development",
     "call": "Hanji began with needs I had at Buzzvil. Agents were becoming part of how I made things, and I needed a better way to see their contributions, question them, and decide what should happen next.",
@@ -1451,6 +1457,7 @@ export const workEntries: WorkEntry[] = [
     "title": "Offerwall / Feed / Hub",
     "kicker": "One feed for every entry point. A connected supply product.",
     "years": "2019 – 2022",
+    "published": "2026-10-21",
     "group": "company",
     "context": "Buzzvil · Design IC, then supply product ownership & management",
     "call": "I started with the interface. My role grew into roughly two years as PO and PM of the supply product: shaping the SDK, setting priorities, and making it work across publisher apps.",
@@ -1811,6 +1818,7 @@ export const workEntries: WorkEntry[] = [
     "title": "The lockscreen",
     "kicker": "Scaling the first screen of the phone, from creative production to a lasting system.",
     "years": "2014 – 2019",
+    "published": "2026-10-21",
     "group": "company",
     "context": "Buzzvil · Interaction design, creative systems & partner experience",
     "call": "The lockscreen was the first product I worked on at Buzzvil. People could discover content, engage with an ad, and collect points from the first screen of their phone. A familiar gesture had to carry a new value exchange without making the phone harder to use.",

@@ -33,6 +33,7 @@ const featuredImage = book.data.featured_image?.startsWith('/')
   description={book.data.description || book.data.title}
   type="article"
   date={book.data.date}
+  updated={book.data.updated}
 >
   <Header />
   <PageContent class="flex flex-col items-center pb-4 min-h-screen">

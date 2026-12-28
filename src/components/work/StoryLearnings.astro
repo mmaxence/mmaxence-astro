@@ -3,7 +3,7 @@ interface Props { title?: string; lessons?: { title: string; body: string }[] }
 const { title = 'What I learned.', lessons = [] } = Astro.props;
 ---
 <section class="story-learnings" aria-labelledby="story-learning-title">
-  <h2 id="story-learning-title">{title.split('\n').map(line => <span>{line}</span>)}</h2>
+  <h2 id="story-learning-title">{title.split('\n').map(line => <span>{line} </span>)}</h2>
   <div class="story-learning-copy">
     {lessons.map(lesson => <div><h3>{lesson.title}</h3><p>{lesson.body}</p></div>)}
     <slot />

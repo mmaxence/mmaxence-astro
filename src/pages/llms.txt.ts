@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { pressItems } from '../data/press';
+import { workEntries } from '../data/work';
+import { WORK_SLUGS } from '../data/work-order';
 
 export const GET: APIRoute = async () => {
   const blogPosts = (await getCollection('blog'))
@@ -25,6 +27,12 @@ export const GET: APIRoute = async () => {
 
   const libraryList = libraryBooks
     .map((book) => `- [${book.data.title}](https://mmaxence.me/library/${book.slug}/) by ${book.data.book_author || 'Unknown'}: ${book.data.description || ''}`)
+    .join('\n');
+
+  // Newest project first; WORK_SLUGS is the chronological journey.
+  const workList = [...WORK_SLUGS].reverse()
+    .map((slug) => workEntries.find((entry) => entry.slug === slug)!)
+    .map((work) => `- [${work.title}](https://mmaxence.me/work/${work.slug}/) (${work.years}): ${work.kicker}`)
     .join('\n');
 
   const pressList = [...pressItems]
@@ -53,6 +61,7 @@ He has led the company-critical pivots and built the team that scaled Buzzvil to
 ## Key Pages
 
 - [Home](https://mmaxence.me/): Overview of expertise, experience, and approach
+- [Work](https://mmaxence.me/work/): Selected products, systems and experiments, each told as a case study
 - [Experience Timeline](https://mmaxence.me/timeline/): Detailed career timeline and impact
 - [Deep Dives](https://mmaxence.me/deepdives/): In-depth case studies on product design, systems thinking, and agentic experiences
 - [Blog](https://mmaxence.me/blog/): Articles on product design, leadership, and design systems
@@ -60,6 +69,10 @@ He has led the company-critical pivots and built the team that scaled Buzzvil to
 - [Library / Shelf](https://mmaxence.me/library/): Curated book reviews on design, leadership, and strategy
 - [About](https://mmaxence.me/about/): About this website and its tech stack
 - [Resume](https://mmaxence.me/images/Maxence-Mauduit_Resume-2026.pdf): PDF resume
+
+## Work (case studies)
+
+${workList}
 
 ## Deep Dives
 

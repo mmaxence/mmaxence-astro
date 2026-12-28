@@ -10,7 +10,7 @@ const { title, intro, links = [], caption } = Astro.props;
 ---
 <header class="story-hero" data-story-hero>
   <div class="story-hero-copy">
-    <h1 data-story-intro="heading"><slot name="title">{title.split('\n').map(line => <span>{line}</span>)}</slot></h1>
+    <h1 data-story-intro="heading"><slot name="title">{title.split('\n').map(line => <span>{line} </span>)}</slot></h1>
     <p data-story-intro="lead">{intro}</p>
     {links.length > 0 && <nav class="story-project-links" data-story-intro="action" aria-label="Project links">
       {links.map((link, index) => <a class:list={['no-underline', { primary: index === 0 }]} href={link.url}>{link.label}</a>)}

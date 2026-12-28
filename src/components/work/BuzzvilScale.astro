@@ -28,7 +28,7 @@ const sources = lockscreen
 ---
 <section class="buzzvil-scale" aria-labelledby={`${stage}-scale-title`}>
   <div class="scale-introduction">
-    <h2 id={`${stage}-scale-title`}>{title.split('\n').map(line => <span>{line}</span>)}</h2>
+    <h2 id={`${stage}-scale-title`}>{title.split('\n').map(line => <span>{line} </span>)}</h2>
     {lockscreen
       ? <p>Buzzvil’s own app became a platform that other companies could integrate. Advertisers fund campaigns, publisher apps earn revenue, and people earn points.</p>
       : <p>Buzzvil’s software brought reward-based campaigns into partner apps, where publishers earned revenue and people earned points. <a href="https://play.google.com/store/apps/details?id=com.buzzvil.adhours&hl=en_US">Honeyscreen</a>, our own app, remained a place to try new experiences.</p>}

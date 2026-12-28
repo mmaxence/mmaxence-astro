@@ -27,6 +27,7 @@ function buildRawMarkdown(entry: CollectionEntry<'blog'>): string {
   const lines: string[] = ['---'];
   lines.push(`title: ${yamlQuote(entry.data.title)}`);
   lines.push(`date: ${date}`);
+  if (entry.data.updated) lines.push(`updated: ${entry.data.updated.toISOString()}`);
   if (entry.data.description) {
     lines.push(`description: ${yamlQuote(entry.data.description)}`);
   }
